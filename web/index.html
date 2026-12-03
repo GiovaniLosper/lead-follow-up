@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Follow-up</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Lead Follow-up</h1>
+      <p>Demo mode · sample data · nothing is emailed · <span id="now"></span></p>
+    </div>
+    <section class="summary" aria-label="Summary">
+      <div class="total"><span>Overdue follow-ups</span><strong id="overdue">0</strong></div>
+      <div>
+        <div id="filters" class="filters" role="group" aria-label="Filter leads"></div>
+      </div>
+      <button id="new" type="button">New enquiry <kbd>N</kbd></button>
+    </section>
+  </header>
+  <main>
+    <nav aria-label="Leads"><ul id="list"></ul></nav>
+    <article id="detail">
+      <div class="facts">
+        <div>
+          <span id="badge" class="badge"></span>
+          <h2 id="name"></h2>
+          <p id="meta"></p>
+        </div>
+        <div class="figure"><strong id="timer"></strong><span id="due"></span></div>
+      </div>
+      <blockquote id="enquiry"></blockquote>
+      <form id="letter" class="letter">
+        <div class="row"><span>To</span><output id="to"></output></div>
+        <label class="row"><span>Subject</span><input id="subject" autocomplete="off"></label>
+        <textarea id="body" aria-label="Reply" spellcheck="true"></textarea>
+      </form>
+      <footer>
+        <p id="status" role="status"></p>
+        <button id="reopen" type="button" class="ghost">Reopen</button>
+        <button id="close" type="button" class="ghost">Close lead <kbd>C</kbd></button>
+        <button id="send" type="submit" form="letter">Approve follow-up <kbd>A</kbd></button>
+      </footer>
+    </article>
+    <div id="empty" class="empty" hidden>No leads here.</div>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <form id="intake">
+      <h2 id="modalTitle">New enquiry</h2>
+      <p>Simulates a website form or an incoming email.</p>
+      <label>Name<input name="name" required maxlength="80" autocomplete="off"></label>
+      <label>Email<input name="email" type="email" required autocomplete="off"></label>
+      <label>Source<select name="source"><option value="form">Website form</option><option value="email">Email</option></select></label>
+      <label>Message<textarea name="message" required maxlength="2000" rows="4"></textarea></label>
+      <p id="error" role="alert"></p>
+      <div class="actions"><button type="button" id="cancel" class="ghost">Cancel</button><button type="submit">Log enquiry</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="alert"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
